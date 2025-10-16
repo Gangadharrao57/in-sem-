@@ -1,0 +1,75 @@
+import React, { useState } from "react";
+
+function FormValidation() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isValid, setIsValid] = useState(false);
+
+  const validateEmail = (email) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+  };
+
+  const handleEmailChange = (e) => {
+    const value = e.target.value;
+    setEmail(value);
+
+    if (!validateEmail(value)) {
+      setError("Invalid email address");
+      setIsValid(false);
+    } else {
+      setError("");
+      setIsValid(password.length >= 6);
+    }
+  };
+
+  const handlePasswordChange = (e) => {
+    const value = e.target.value;
+    setPassword(value);
+    setIsValid(validateEmail(email) && value.length >= 6);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Form submitted successfully!");
+  };
+
+  return (
+    <div style={{ maxWidth: "400px", margin: "auto", padding: "20px" }}>
+      <h2>Login Form</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Email:</label><br />
+          <input
+            type="text"
+            value={email}
+            onChange={handleEmailChange}
+            placeholder="Enter your email"
+          />
+          {error && <p style={{ color: "red" }}>{error}</p>}
+        </div>
+
+        <div style={{ marginTop: "10px" }}>
+          <label>Password:</label><br />
+          <input
+            type="password"
+            value={password}
+            onChange={handlePasswordChange}
+            placeholder="Enter password (min 6 chars)"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={!isValid}
+          style={{ marginTop: "15px", padding: "8px 16px" }}
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default FormValidation;
